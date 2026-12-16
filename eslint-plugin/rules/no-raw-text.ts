@@ -18,6 +18,9 @@ const isIdentifierLike = (value: string) =>
 const isPathLike = (value: string) =>
   /^(\.{1,2}[/\\]|~\/|[A-Za-z]:[/\\]|\/[\w/\\.-]*|[\w.-]+[/\\][\w/\\.-]*)/.test(value)
 
+const isComposedOfIgnoredText = (trimmed: string, ignoreText: string[]) =>
+  trimmed.split(/\s+/).every(part => ignoreText.includes(part))
+
 function isRawText(value: string, ignorePattern: RegExp[], ignoreText: string[]): boolean {
   const trimmed = value.trim()
   return !(
@@ -26,6 +29,7 @@ function isRawText(value: string, ignorePattern: RegExp[], ignoreText: string[])
     || isPathLike(trimmed)
     || ignorePattern.some(re => re.test(trimmed))
     || ignoreText.includes(trimmed)
+    || isComposedOfIgnoredText(trimmed, ignoreText)
   )
 }
 

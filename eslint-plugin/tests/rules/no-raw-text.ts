@@ -20,6 +20,11 @@ tester.run("no-raw-text", rule, {
       code: sfc("<p>{{ `ignored text ${n}` }}</p>"),
       options: [{ ignoreText: ["ignored text"] }],
     },
+    {
+      filename: "test.vue",
+      code: sfc("<p>{{ `${a} (${b}) – ${c}` }}</p>"),
+      options: [{ ignoreText: ["(", ")", "–"] }],
+    },
     // string literals
     { filename: "test.vue", code: sfc("<p>{{ t('key') }}</p>") },
     { filename: "test.vue", code: sfc("<p>{{ `${t('key')}` }}</p>") },
@@ -200,6 +205,12 @@ tester.run("no-raw-text", rule, {
       filename: "test.vue",
       code: sfc('<p :title="`prefix${expr} raw text`"></p>'),
       errors: [{ messageId: "rawText", data: { text: "raw text" } }],
+    },
+    {
+      filename: "test.vue",
+      code: sfc("<p>{{ `${a}) and ${b}` }}</p>"),
+      options: [{ ignoreText: [")"] }],
+      errors: [{ messageId: "rawText", data: { text: ") and" } }],
     },
     {
       filename: "test.vue",
